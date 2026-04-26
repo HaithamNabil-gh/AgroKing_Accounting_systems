@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عرض ERP أجروكينج - التحليل والخطة التنفيذية</title>
+  <style>
+    :root{
+      --green:#1f4d2e;
+      --green-2:#2f6f44;
+      --green-3:#e8f2ea;
+      --gold:#c8a55a;
+      --soil:#8b6b3f;
+      --cream:#f8f5ef;
+      --ink:#1d2a1f;
+      --muted:#5d6b60;
+      --red:#a33b32;
+      --shadow:0 18px 40px rgba(31,77,46,.12);
+      --radius:24px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:"Segoe UI", Tahoma, Arial, sans-serif;
+      color:var(--ink);
+      background:linear-gradient(180deg,#eef5ee 0%, #f8f5ef 100%);
+      line-height:1.75;
+    }
+    .topbar{
+      position:sticky; top:0; z-index:999;
+      background:rgba(248,245,239,.94);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(31,77,46,.08);
+      padding:12px 20px;
+    }
+    .topbar .wrap{
+      max-width:1280px; margin:auto; display:flex; gap:12px; align-items:center; justify-content:space-between;
+    }
+    .brand{font-weight:800; color:var(--green); font-size:1.05rem}
+    .nav{display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end}
+    .nav a{
+      text-decoration:none; color:var(--green); background:#fff; border:1px solid rgba(31,77,46,.09);
+      padding:8px 12px; border-radius:999px; font-size:.9rem;
+    }
+    .container{max-width:1280px; margin:24px auto 60px; padding:0 18px}
+    .slide{
+      background:rgba(255,255,255,.84); border:1px solid rgba(31,77,46,.08);
+      border-radius:var(--radius); box-shadow:var(--shadow); padding:38px; margin:22px 0; overflow:hidden; position:relative;
+    }
+    .slide::before{
+      content:""; position:absolute; inset:0 0 auto 0; height:8px;
+      background:linear-gradient(90deg,var(--green),var(--gold));
+    }
+    .hero{
+      background:radial-gradient(circle at top right, rgba(200,165,90,.18), transparent 30%), linear-gradient(135deg,var(--green),#183d25);
+      color:#fff;
+      min-height:78vh;
+      display:flex; align-items:center;
+    }
+    .hero::before{background:linear-gradient(90deg,var(--gold),#fff2)}
+    .hero-grid{display:grid; grid-template-columns:1.2fr .8fr; gap:28px; width:100%}
+    .badge{display:inline-block; background:rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.18); color:#fff; padding:8px 14px; border-radius:999px; margin:0 0 16px; font-size:.92rem}
+    h1,h2,h3{margin:0 0 14px}
+    h1{font-size:2.7rem; line-height:1.25}
+    h2{font-size:2rem; color:var(--green)}
+    h3{font-size:1.2rem; color:var(--green)}
+    p{margin:0 0 12px}
+    .lead{font-size:1.14rem; opacity:.95}
+    .hero-side{
+      background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14); border-radius:22px; padding:22px;
+    }
+    .hero-side .kpi{display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:18px}
+    .kpi .box{background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.12); border-radius:18px; padding:16px; text-align:center}
+    .kpi strong{display:block; font-size:1.7rem}
+    .meta{font-size:.92rem; opacity:.9}
+    .grid-2,.grid-3,.grid-4{display:grid; gap:18px}
+    .grid-2{grid-template-columns:repeat(2,1fr)}
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+    .grid-4{grid-template-columns:repeat(4,1fr)}
+    .card{background:#fff; border:1px solid rgba(31,77,46,.09); border-radius:20px; padding:20px}
+    .card.soft{background:var(--green-3)}
+    .chipwrap{display:flex; flex-wrap:wrap; gap:10px}
+    .chip{padding:9px 13px; border-radius:999px; background:#fff; border:1px solid rgba(31,77,46,.1); font-size:.92rem}
+    .chip.gold{background:#fff9ef; border-color:rgba(200,165,90,.35)}
+    .chip.warn{background:#fff3f1; border-color:rgba(163,59,50,.25); color:var(--red)}
+    .section-note{color:var(--muted); font-size:.98rem}
+    .timeline{display:grid; gap:14px; position:relative}
+    .step{display:grid; grid-template-columns:90px 1fr; gap:16px; align-items:start}
+    .step .num{background:linear-gradient(135deg,var(--green),var(--green-2)); color:#fff; border-radius:16px; padding:16px 10px; text-align:center; font-weight:800}
+    .step .content{background:#fff; border:1px solid rgba(31,77,46,.1); border-radius:18px; padding:16px 18px}
+    table{width:100%; border-collapse:collapse; overflow:hidden; border-radius:18px; font-size:.93rem}
+    th,td{padding:13px 12px; border-bottom:1px solid rgba(31,77,46,.08); vertical-align:top}
+    th{background:var(--green); color:#fff; text-align:right}
+    tr:nth-child(even) td{background:#fbfcfb}
+    .callout{border-right:6px solid var(--gold); padding:14px 16px; background:#fff8ea; border-radius:16px; margin-top:14px}
+    .danger{border-right-color:var(--red); background:#fff4f2}
+    .legend{display:flex; flex-wrap:wrap; gap:10px; margin-top:10px}
+    .legend span{padding:6px 10px; border-radius:999px; font-size:.85rem; background:#fff; border:1px solid rgba(31,77,46,.08)}
+    .footer-note{margin-top:24px; color:var(--muted); font-size:.9rem}
+    .raci td:first-child,.raci th:first-child{font-weight:700}
+    .center{text-align:center}
+    .big{font-size:1.25rem; font-weight:700; color:var(--green)}
+    .two-col-list{columns:2; column-gap:24px}
+    .two-col-list li{break-inside:avoid; margin-bottom:10px}
+    .accent{color:var(--gold)}
+    @media print{
+      .topbar{display:none}
+      body{background:#fff}
+      .slide{break-inside:avoid; box-shadow:none; border:1px solid #ddd}
+      .hero{min-height:auto}
+    }
+    @media (max-width:980px){
+      .hero-grid,.grid-4,.grid-3,.grid-2{grid-template-columns:1fr}
+      .step{grid-template-columns:1fr}
+      h1{font-size:2rem}
+      h2{font-size:1.6rem}
+      .two-col-list{columns:1}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <div class="brand">AgroKing ERP | عرض تحليلي وتنفيذي</div>
+      <div class="nav">
+        <a href="#cover">الغلاف</a>
+        <a href="#summary">الملخص</a>
+        <a href="#docs">الخطة المستندية</a>
+        <a href="#accounting">النظام المحاسبي</a>
+        <a href="#roles">الأدوار</a>
+        <a href="#controls">الضوابط</a>
+        <a href="#roadmap">خارطة التنفيذ</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <section class="slide hero" id="cover">
+      <div class="hero-grid">
+        <div>
+          <div class="badge">عرض موجه لمالك الشركة /
+            <span style="color: rgb(247, 244, 244); font-weight: bold;">الحاج باهي جابر جنيدي --</span>
+            <span style="color: rgb(250, 247, 247); font-weight: bold;">الحاج أحمد جابر جنيدي </span>
+          </div><br>
+          <div class="badge">مقدمه / هيثم نبيل غازي
+          </div>
+          <h1>تحليل قاعدة بيانات ERP لشركة <span class="accent">أجروكينج للاستثمار الزراعي</span><br>وخطة العمل المستندية والمحاسبية المقترحة</h1>
+          <p class="lead">تم إعداد هذا العرض بالاعتماد على تحليل سكربت قاعدة البيانات <strong>AgroDB_136_Table.sql</strong>، وتحويل هيكل الـ ERP إلى خطة تشغيل عملية تغطي المستندات، المحاسبة، المسؤوليات، والرقابة.</p>
+          <div class="legend">
+            <span style="color: black;">شركة زراعية متعددة الأنشطة</span>
+            <span style="color: black;">ERP متكامل</span>
+          </div>
+        </div>
+        <div class="hero-side">
+          <h3 style="color:#fff">النقاط المستخلصه من قاعدة البيانات</h3>
+          <p>النظام مصمم لإدارة الشركة من <strong>المزرعة</strong> وحتى <strong>التحصيل والتقارير المالية</strong>، مع دعم الصلاحيات والاعتمادات وتتبع المخزون واللوطات.</p>
+          <div class="kpi">
+            <div class="box"><strong>13</strong><span>وحدة تشغيلية</span></div>
+            <div class="box"><strong>136</strong><span>جدولاً فعلياً</span></div>
+            <div class="box"><strong>5+</strong><span>دورات عمل رئيسية</span></div>
+            <div class="box"><strong>120+</strong><span>يوما لبداية الإنطلاق</span></div>
+          </div>
+          <p class="meta" style="margin-top:16px">المصدر: تحليل سكربت SQL الخاص بقاعدة بيانات AgroKingInvestmentERP.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="summary">
+      <h2>1) الملخص التنفيذي</h2>
+      <div class="grid-3">
+        <div class="card soft">
+          <h3>ماذا يعني هذا الهيكل؟</h3>
+          <p>قاعدة البيانات لا تخص برنامج مخازن فقط، بل تمثل <strong>منصة ERP كاملة</strong> لشركة زراعية استثمارية تدير الشراء، الزراعة، الحصاد، ما بعد الحصاد، المبيعات، التحصيل، الرواتب، الأصول، والرقابة.</p>
+        </div>
+        <div class="card soft">
+          <h3>ما القيمة للمالك؟</h3>
+          <p>إمكانية بناء نظام يربط <strong>كل حركة فعلية بمستند واعتماد وأثر مالي ومخزني</strong>، وبالتالي السيطرة على التكلفة والهالك والربحية على مستوى المزرعة والقطعة والموسم والصنف.</p>
+        </div>
+        <div class="card soft">
+          <h3>ما القرار المطلوب؟</h3>
+          <p>اعتماد <strong>خطة مستندية موحدة + نظام محاسبي متعدد الأبعاد + صلاحيات وفصل مهام + خارطة تنفيذ مرحلية</strong> قبل بدء التشغيل الفعلي.</p>
+        </div>
+      </div>
+      <div class="callout">
+        <strong>خلاصة إدارية:</strong> الـ ERP الحالي مناسب جداً لأجروكينج لأنه مهيأ لشركة زراعية متعددة الإدارات والمخازن والمواسم والعملات، لكنه يحتاج سياسة تشغيل صارمة حتى تتحول قوة الهيكل إلى نتائج فعلية داخل الشركة.
+      </div>
+    </section>
+
+    <!--section class="slide">
+      <h2>2) ما الذي اكتشفناه من قاعدة البيانات</h2>
+      <p class="section-note">التحليل أظهر 13 وحدة تشغيلية مترابطة، مع بنية واضحة للفروع، مراكز التكلفة، المخازن، المواسم، الصلاحيات، والتدقيق.</p>
+      <div class="grid-4">
+        <div class="card"><h3>الأساس المؤسسي</h3><p><strong>core</strong> 15 جدولاً<br>إدارات، مراكز تكلفة، عملات، أسعار صرف، مخازن، بنات تخزينية، أصناف، تسلسل أرقام.</p></div>
+        <div class="card"><h3>الأمان والأطراف</h3><p><strong>sec</strong> 5 جداول + <strong>crm</strong> 5 جداول<br>مستخدمون، أدوار، صلاحيات، عملاء، موردون، مزارعون، ملفات حسب الإدارة.</p></div>
+        <div class="card"><h3>المالية والمخزون</h3><p><strong>fin</strong> 13 + <strong>inv</strong> 12<br>أستاذ عام، فترات مالية، قيود، قبض وصرف، لوطات، أرصدة، حركات، طبقات تكلفة، جرد.</p></div>
+        <div class="card"><h3>العمليات التجارية</h3><p><strong>pur</strong> 10 + <strong>sales</strong> 10<br>طلب شراء → أمر شراء → استلام → فاتورة → مرتجع، وبيع من عرض السعر حتى التحصيل والمرتجع.</p></div>
+        <div class="card"><h3>الزراعة</h3><p><strong>farm</strong> 13 جدولاً<br>مزارع، قطع، عقود أراضٍ، مواسم، خطط زراعة، عمليات حقلية، صرف مدخلات، حصاد.</p></div>
+        <div class="card"><h3>ما بعد الحصاد</h3><p><strong>supply</strong> 23 جدولاً<br>استلام محصول، وزن، فرز، تعبئة، تبريد، شحن، وربط مع جهات خارجية.</p></div>
+        <div class="card"><h3>الدعم والأصول</h3><p><strong>tech</strong> 6 + <strong>asset</strong> 7<br>زيارات، تشخيص، توصيات، أصول، مواقع، إهلاك، صيانة.</p></div>
+        <div class="card"><h3>الأفراد والرقابة</h3><p><strong>hr</strong> 12 + <strong>audit</strong> 5<br>موظفون، عقود، حضور، رواتب، سلف، سير اعتماد، وسجل تدقيق شامل.</p></div>
+      </div>
+      <div class="legend">
+        <span>تعدد إدارات وفروع</span><span>تعدد مخازن</span><span>تعدد عملات</span><span>تتبع لوطات</span><span>اعتمادات إلكترونية</span><span>سجل مراجعة</span>
+      </div>
+    </section -->
+
+    <section class="slide">
+      <h2>3) خريطة عمليات الشركة من الحقل إلى التحصيل</h2>
+      <div class="timeline">
+        <div class="step"><div class="num">01<br>تخطيط</div><div class="content"><strong>الموسم / المزرعة / القطعة / المحصول</strong><br>تحديد الخطة الزراعية، الاحتياجات التقديرية، العمالة والميزانية المستهدفة.</div></div>
+        <div class="step"><div class="num">02<br>توريد</div><div class="content"><strong>شراء المدخلات والخدمات</strong><br>شراء بذور، أسمدة، مبيدات، مستلزمات تعبئة، خدمات نقل، خدمات تبريد أو فرز خارجي.</div></div>
+        <div class="step"><div class="num">03<br>مخزون</div><div class="content"><strong>استلام وتخزين وصرف</strong><br>استلام بالمخزن، تتبع لوط/تشغيلة، صرف على العملية الحقلية أو التعبئة أو الصيانة.</div></div>
+        <div class="step"><div class="num">04<br>تشغيل</div><div class="content"><strong>عمليات حقلية وحصاد</strong><br>أوامر ري/تسميد/رش/عزيق/حصاد، ثم نقل المحصول لمنطقة الاستلام أو الفرز أو التبريد.</div></div>
+        <div class="step"><div class="num">05<br>ما بعد الحصاد</div><div class="content"><strong>وزن → فرز → تعبئة → تبريد/شحن</strong><br>قياس الكميات، تحديد درجات الجودة، تحويل الخام إلى منتج قابل للبيع، وإدارة الهالك والفاقد الطبيعي.</div></div>
+        <div class="step"><div class="num">06<br>بيع</div><div class="content"><strong>عرض سعر → أمر بيع → تسليم → فاتورة → تحصيل</strong><br>مع ربط آلي بين المبيعات والمخزون والحسابات المدينة.</div></div>
+        <div class="step"><div class="num">07<br>تقارير</div><div class="content"><strong>تكلفة وربحية ورقابة</strong><br>ربحية حسب المزرعة والقطعة والموسم والصنف والعميل، ومتابعة الانحرافات والاعتمادات.</div></div>
+      </div>
+    </section>
+
+    <section class="slide" id="docs">
+      <h2>4) الخطة المستندية الشاملة</h2>
+      <p class="section-note">التوصية الأساسية: كل حركة تشغيلية أو مالية داخل الشركة يجب أن تمر عبر <strong>مستند موحد</strong> له كود، منشئ، معتمد، أثر، وحالة واضحة.</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>أكواد المستندات المقترحة</h3>
+          <div class="chipwrap">
+            <span class="chip gold">PRQ طلب شراء</span><span class="chip gold">PO أمر شراء</span><span class="chip gold">GRN إذن استلام</span><span class="chip gold">PIN فاتورة شراء</span><span class="chip gold">PRT مرتجع شراء</span>
+            <span class="chip">SQU عرض سعر</span><span class="chip">SO أمر بيع</span><span class="chip">SDN إذن تسليم</span><span class="chip">SIN فاتورة بيع</span><span class="chip">SRT مرتجع بيع</span>
+            <span class="chip">STR تحويل مخزني</span><span class="chip">ADJ تسوية مخزنية</span><span class="chip">CNT جرد</span><span class="chip">ISS صرف مخزني</span><span class="chip">REC استلام مخزني</span>
+            <span class="chip">FOP أمر عملية حقلية</span><span class="chip">FIS صرف مدخلات زراعية</span><span class="chip">HRV محضر حصاد</span>
+            <span class="chip">WBT تذكرة ميزان</span><span class="chip">GRD نتيجة فرز</span><span class="chip">PCK أمر تعبئة</span><span class="chip">CSD إذن إيداع تبريد</span><span class="chip">CSR إذن سحب تبريد</span><span class="chip">DSP أمر شحن</span>
+            <span class="chip">CPV سند صرف</span><span class="chip">CRV سند قبض</span><span class="chip">JEV قيد يومية</span><span class="chip">EXV سند مصروف</span><span class="chip">CST تسوية طرف</span>
+            <span class="chip">AST بطاقة أصل</span><span class="chip">AAD إضافة أصل</span><span class="chip">DEP إهلاك</span><span class="chip">AMN صيانة أصل</span>
+            <span class="chip">HIR تعيين</span><span class="chip">ATT حضور</span><span class="chip">PAY مسير رواتب</span><span class="chip">LON سلفة/قرض</span>
+          </div>
+        </div>
+        <div class="card soft">
+          <h3>قواعد موحدة لكل مستند</h3>
+          <ul>
+            <li>رقم تلقائي من نظام <strong>Number Sequences</strong>.</li>
+            <li>حالة المستند: مسودة → قيد المراجعة → معتمد → مُرحَّل → ملغي.</li>
+            <li>منشئ المستند لا يملك حق الاعتماد النهائي لنفس المستند.</li>
+            <li>منع التعديل بعد الترحيل، والسماح بالعكس فقط عبر مستند عكسي معتمد.</li>
+            <li>إلزام الحقول التحليلية: الإدارة، مركز التكلفة، المزرعة، القطعة، الموسم، المخزن، الطرف.</li>
+            <li>إرفاق المستندات الداعمة: عرض سعر، عقد، بوليصة، نتيجة وزن، صورة استلام، كشف بنكي.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout">
+        <strong>القاعدة الذهبية:</strong> لا توجد حركة بدون مستند، ولا يوجد مستند بدون اعتماد، ولا يوجد اعتماد بدون أثر واضح على المخزون أو الحسابات أو كليهما.
+      </div>
+    </section>
+
+    <section class="slide">
+      <h2>5) دورة المشتريات بالتفصيل</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>المستند</th>
+            <th>الجهة المنشئة</th>
+            <th>الجهة المعتمدة</th>
+            <th>الأثر المخزني</th>
+            <th>الأثر المالي</th>
+            <th>أهم الضوابط</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>PRQ طلب شراء</td><td>المزرعة / المخزن / الصيانة / HR</td><td>مدير الإدارة + المالية حسب السقف</td><td>لا يوجد</td><td>حجز موازنة فقط</td><td>منع التكرار، ربطه بالاحتياج والموسم أو الأصل</td></tr>
+          <tr><td>PO أمر شراء</td><td>المشتريات</td><td>مدير المشتريات + مدير مالي + اعتماد نهائي</td><td>لا يوجد</td><td>التزام شرائي</td><td>مقارنة أسعار، حدود اعتماد، مورد معتمد</td></tr>
+          <tr><td>GRN إذن استلام</td><td>المخزن</td><td>مدير المخازن / الجودة</td><td>زيادة مخزون ولوط</td><td>مخزون معلق أو استلام غير مفوتر</td><td>مطابقة PO + فحص جودة + كمية مسموح بها</td></tr>
+          <tr><td>PIN فاتورة شراء</td><td>محاسب الموردين</td><td>رئيس الحسابات</td><td>لا يوجد مباشرة</td><td>مدين مخزون/مصروف، دائن مورد/ضريبة</td><td>3-Way Match بين PO وGRN والفاتورة</td></tr>
+          <tr><td>PRT مرتجع شراء</td><td>المخزن / الجودة</td><td>المشتريات + المالية</td><td>خفض المخزون</td><td>تخفيض مديونية المورد أو إثبات دائن</td><td>سبب إرجاع، ارتباط باللوط، موافقة المورد</td></tr>
+        </tbody>
+      </table>
+      <div class="callout">التوصية: تفعيل سياسة <strong>عدم صرف أي مادة زراعية أو تعبئة قبل إدخالها كمخزون مستلم ومعتمد</strong> حتى لا تضيع التكلفة ولا يحدث عجز وهمي.</div>
+    </section>
+
+    <section class="slide">
+      <h2>6) دورة المخزون والتحويل والجرد</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>المستندات الأساسية</h3>
+          <table>
+            <thead><tr><th>الكود</th><th>الغرض</th><th>الأثر</th></tr></thead>
+            <tbody>
+              <tr><td>REC</td><td>استلام داخلي/تحويل وارد</td><td>زيادة رصيد مخزني</td></tr>
+              <tr><td>ISS</td><td>صرف مخزني</td><td>نقص رصيد وتحميل تكلفة</td></tr>
+              <tr><td>STR</td><td>تحويل بين مخازن / مواقع</td><td>خفض من مخزن وزيادة بآخر</td></tr>
+              <tr><td>ADJ</td><td>تسوية عجز/زيادة</td><td>تعديل المخزون + قيد فرق</td></tr>
+              <tr><td>CNT</td><td>جرد دوري أو مفاجئ</td><td>مقارنة فعلي بنظامي</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card soft">
+          <h3>ضوابط التشغيل</h3>
+          <ul>
+            <li>إلزام <strong>اللوط / التشغيلة / تاريخ الصلاحية</strong> للأصناف الزراعية الحساسة.</li>
+            <li>الفصل بين <strong>مخازن خام</strong> و<strong>مخازن تعبئة</strong> و<strong>مخازن تبريد</strong> و<strong>مخازن انتقالية/افتراضية</strong>.</li>
+            <li>عدم السماح بالسالب المخزني إلا بصلاحية عليا ولمدة مؤقتة جداً.</li>
+            <li>الجرد الشهري للأصناف الحرجة، والجرد المفاجئ للأصناف عالية المخاطر.</li>
+            <li>ربط صرف الخامات بالأمر الحقلـي أو أمر التعبئة أو أمر الصيانة.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout danger"><strong>مخاطر رئيسية:</strong> العجز المغطى كتسويات، أو صرف أصناف دون لوطات، أو عدم فصل مخزون التبريد والفرز الخارجي عن المخزون الداخلي.</div>
+    </section>
+
+    <section class="slide">
+      <h2>7) الدورة الزراعية والحقلية</h2>
+      <div class="grid-3">
+        <div class="card"><h3>FOP أمر عملية حقلية</h3><p>يصدر من مدير المزرعة أو المهندس الزراعي لعملية: ري، تسميد، رش، خدمة أرض، عمالة، حصاد جزئي.</p></div>
+        <div class="card"><h3>FIS صرف مدخلات زراعية</h3><p>صرف سماد/مبيد/بذور/مستلزمات من المخزن على <strong>المزرعة + القطعة + الموسم + المحصول</strong>.</p></div>
+        <div class="card"><h3>HRV محضر حصاد</h3><p>إثبات الكمية المحصودة وربطها بالأرض والموسم وجودة المحصول والجهة المستلمة التالية.</p></div>
+      </div>
+      <table style="margin-top:18px">
+        <thead><tr><th>المرحلة</th><th>المالك التشغيلي</th><th>البيانات الإلزامية</th><th>الأثر المحاسبي المقترح</th></tr></thead>
+        <tbody>
+          <tr><td>خطة زراعة</td><td>مدير المزرعة</td><td>الموسم، المحصول، المساحة، التوقعات</td><td>ميزانية تقديرية ومراكز تكلفة</td></tr>
+          <tr><td>عملية حقلية</td><td>المهندس الزراعي/مشرف العمليات</td><td>نوع العملية، القطعة، التاريخ، العمالة، الآلات</td><td>تحميل تكلفة تشغيل على الموسم والقطعة</td></tr>
+          <tr><td>صرف مدخلات</td><td>أمين المخزن + المهندس</td><td>الصنف، الكمية، اللوط، الجهة الطالبة</td><td>تحويل من مخزون إلى تكلفة زراعية تحت التشغيل</td></tr>
+          <tr><td>الحصاد</td><td>مسؤول الحصاد</td><td>كمية، درجة أولية، فاقد، وسيلة نقل</td><td>إثبات مخزون خام/محصول أو مرحلة WIP</td></tr>
+        </tbody>
+      </table>
+      <div class="callout">التوصية المحاسبية: كل تكلفة زراعية تُحمّل أولاً على <strong>الموسم + المزرعة + القطعة + المحصول</strong> ثم تُرحل تدريجياً إلى الحصاد وما بعد الحصاد للوصول لتكلفة المنتج القابل للبيع.</div>
+    </section>
+
+    <section class="slide">
+      <h2>8) ما بعد الحصاد: الوزن والفرز والتعبئة والتبريد</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>مستندات المرحلة</h3>
+          <ul>
+            <li><strong>WBT</strong> تذكرة ميزان: وزن قائم/فارغ وصافي.</li>
+            <li><strong>GRD</strong> نتيجة فرز: درجات A/B/C أو تصنيفات الجودة والهالك.</li>
+            <li><strong>PCK</strong> أمر تعبئة: تحويل خام إلى عبوات/منتجات نهائية.</li>
+            <li><strong>CSD</strong> إذن إيداع تبريد و<strong>CSR</strong> سحب تبريد.</li>
+            <li><strong>DSP</strong> أمر شحن: من المخزن أو التبريد إلى العميل أو الموزع.</li>
+          </ul>
+        </div>
+        <div class="card soft">
+          <h3>ما يجب مراقبته بدقة</h3>
+          <ul>
+            <li>الفروق بين وزن الحصاد ووزن الاستلام.</li>
+            <li>معدلات الفاقد الطبيعي مقابل الفاقد غير المبرر.</li>
+            <li>تكلفة الفرز والتعبئة والتخزين المبرد لكل طن/صنف.</li>
+            <li>الفصل بين مخزون الشركة ومخزون الغير أو المخزون الخارجي.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout">هذه المرحلة هي <strong>منطقة الربحية الحقيقية</strong> في الشركة الزراعية؛ لأن الفرق بين الخام والقابل للبيع والهالك هو ما يصنع هامش الربح أو يهدمه.</div>
+    </section>
+
+    <section class="slide">
+      <h2>9) دورة المبيعات والتحصيل والمرتجعات</h2>
+      <table>
+        <thead><tr><th>المستند</th><th>منشئه</th><th>اعتماده</th><th>أثره المخزني</th><th>أثره المالي</th><th>ضوابطه</th></tr></thead>
+        <tbody>
+          <tr><td>SQU عرض سعر</td><td>المبيعات</td><td>مدير المبيعات</td><td>لا يوجد</td><td>لا يوجد</td><td>سياسة أسعار وخصومات وحدود عميل</td></tr>
+          <tr><td>SO أمر بيع</td><td>المبيعات</td><td>مدير المبيعات + الائتمان</td><td>حجز كميات</td><td>التزام بيعي</td><td>فحص حد ائتماني + رصيد متاح</td></tr>
+          <tr><td>SDN إذن تسليم</td><td>المخزن/اللوجستيات</td><td>المبيعات + المخزن</td><td>خفض مخزون</td><td>بضاعة خارجة غير مفوترة إن لزم</td><td>مطابقة أمر البيع والكمية واللوط</td></tr>
+          <tr><td>SIN فاتورة بيع</td><td>محاسب العملاء</td><td>رئيس الحسابات</td><td>لا يوجد مباشرة</td><td>مدين عميل، دائن مبيعات وضريبة</td><td>عدم إصدار فاتورة دون تسليم أو اعتماد خاص</td></tr>
+          <tr><td>CRV سند قبض</td><td>الخزينة/البنوك</td><td>المالية</td><td>لا يوجد</td><td>خفض ذمة العميل وزيادة نقدية/بنكية</td><td>تسوية يومية مع البنك أو الصندوق</td></tr>
+          <tr><td>SRT مرتجع بيع</td><td>المبيعات/المخزن</td><td>الجودة + المالية</td><td>زيادة مخزون صالح أو هالك</td><td>إشعار دائن/عكس جزء من الإيراد</td><td>فحص سبب المرتجع وحالته</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="slide" id="accounting">
+      <h2>10) النظام المحاسبي المقترح للشركة</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>هيكل دليل الحسابات</h3>
+          <p>يوصى باعتماد دليل حسابات هرمي من <strong>5 مستويات على الأقل</strong>:</p>
+          <ol>
+            <li>المستوى 1: الأصول / الخصوم / حقوق الملكية / الإيرادات / التكاليف / المصروفات.</li>
+            <li>المستوى 2: فرع النشاط أو التجميع المالي.</li>
+            <li>المستوى 3: نوع الحساب (مخزون خام، مخزون تعبئة، إيراد محلي، موردون...).</li>
+            <li>المستوى 4: الحساب التشغيلي أو الموقع أو الفئة.</li>
+            <li>المستوى 5: الحساب التحليلي التفصيلي عند الحاجة.</li>
+          </ol>
+          <p class="big">مثال: 1-12-03-04-001 = مخزون أسمدة / مزرعة / مخزن / صنف تفصيلي</p>
+        </div>
+        <div class="card soft">
+          <h3>الأبعاد التحليلية الإلزامية</h3>
+          <div class="chipwrap">
+            <span class="chip">الإدارة / الفرع</span>
+            <span class="chip">مركز التكلفة</span>
+            <span class="chip">المزرعة</span>
+            <span class="chip">القطعة</span>
+            <span class="chip">الموسم</span>
+            <span class="chip">المخزن</span>
+            <span class="chip">اللوط</span>
+            <span class="chip">الصنف</span>
+            <span class="chip">الطرف</span>
+            <span class="chip">الأصل</span>
+            <span class="chip">الموظف</span>
+          </div>
+          <p style="margin-top:14px">بذلك يمكن استخراج ربحية حقيقية حسب العميل أو المزرعة أو الموسم أو الصنف، وليس فقط على مستوى إجمالي الشركة.</p>
+        </div>
+      </div>
+      <div class="grid-3" style="margin-top:18px">
+        <div class="card"><h3>دفتر الأستاذ العام GL</h3><p>الحسابات الرئيسية والميزان والمركز المالي وقائمة الدخل والتدفقات.</p></div>
+        <div class="card"><h3>الحسابات الدائنة AP</h3><p>موردون، فواتير، أعمار ديون، دفعات مقدمة، تسويات.</p></div>
+        <div class="card"><h3>الحسابات المدينة AR</h3><p>عملاء، فواتير، تحصيلات، حدود ائتمانية، أعمار ديون.</p></div>
+        <div class="card"><h3>الخزينة والبنوك</h3><p>صناديق، حسابات بنكية، تحويلات، مطابقة، صلاحيات صرف وقبض.</p></div>
+        <div class="card"><h3>المخزون والتكلفة</h3><p>قيم مخزنية، طبقات تكلفة، جرد، فاقد، تكلفة نشاط زراعي وما بعد الحصاد.</p></div>
+        <div class="card"><h3>الأصول والرواتب</h3><p>إضافات أصل، إهلاك، صيانة، مسيرات رواتب، سلف وقروض، تسويات موظفين.</p></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <h2>11) القيود الآلية المقترحة بين الوحدات</h2>
+      <table>
+        <thead><tr><th>الحدث</th><th>القيد / المعالجة المقترحة</th><th>البعد التحليلي الإلزامي</th></tr></thead>
+        <tbody>
+          <tr><td>استلام مشتريات مواد</td><td>مدين مخزون / دائن استلامات غير مفوترة أو مورد</td><td>الإدارة + المخزن + الصنف + المورد</td></tr>
+          <tr><td>فاتورة شراء خدمة زراعية</td><td>مدين تكلفة زراعية تحت التشغيل / دائن مورد</td><td>المزرعة + القطعة + الموسم + مركز التكلفة</td></tr>
+          <tr><td>صرف سماد أو مبيد للحقل</td><td>مدين تكلفة زراعية تحت التشغيل / دائن مخزون</td><td>المزرعة + القطعة + الموسم + المحصول + اللوط</td></tr>
+          <tr><td>حصاد وتحويل لمرحلة الخام</td><td>مدين مخزون محصول خام / دائن إنتاج تحت التشغيل</td><td>المزرعة + القطعة + الموسم + الصنف</td></tr>
+          <tr><td>تعبئة وفرز</td><td>مدين مخزون منتج تام + هالك/فاقد / دائن مخزون خام + خدمات تشغيل</td><td>المخزن + الصنف + أمر التعبئة</td></tr>
+          <tr><td>بيع وتسليم</td><td>مدين تكلفة بضاعة مباعة / دائن مخزون + مدين عميل / دائن إيراد وضريبة</td><td>العميل + الصنف + المخزن + مركز الربحية</td></tr>
+          <tr><td>صرف رواتب</td><td>مدين تكلفة أو مصروف حسب التوزيع / دائن رواتب مستحقة أو بنك</td><td>الإدارة + مركز التكلفة + الموظف</td></tr>
+          <tr><td>إهلاك أصل</td><td>مدين مصروف إهلاك / دائن مجمع إهلاك</td><td>الأصل + الإدارة + مركز التكلفة</td></tr>
+        </tbody>
+      </table>
+      <div class="callout">التوصية: أي مستند تشغيلي يجب أن يحمل في النهاية <strong>journalentryid</strong> أو مرجع ترحيل مالي، وأي مستند مؤثر على المخزون يجب أن يحمل <strong>stocktransactionid</strong> أو مرجع حركة مخزنية.</div>
+    </section>
+
+    <section class="slide" id="roles">
+      <h2>12) الهيكل الوظيفي والمسؤوليات التشغيلية</h2>
+      <div class="grid-4">
+        <div class="card"><h3>المالك / المدير العام</h3><p>اعتماد السياسات العليا، حدود الصلاحيات، تقارير الربحية، ومراجعة الأداء.</p></div>
+        <div class="card"><h3>المدير المالي</h3><p>يقود النظام المالي، الإقفال، السياسات، الاعتمادات العليا، والتقارير للإدارة.</p></div>
+        <div class="card"><h3>رئيس الحسابات</h3><p>يشرف على القيود، المطابقات، الفواتير، الضرائب، وترحيل الفترات.</p></div>
+        <div class="card"><h3>محاسب عام</h3><p>إدخال القيود العامة، التسويات، المصروفات، ومتابعة الحسابات الوسيطة.</p></div>
+        <div class="card"><h3>محاسب موردين</h3><p>فواتير الموردين، أعمار الديون، مطابقة PO/GRN/PIN، وجدولة السداد.</p></div>
+        <div class="card"><h3>محاسب عملاء</h3><p>فواتير البيع، أعمار الديون، التحصيل، حدود الائتمان، والمطابقات.</p></div>
+        <div class="card"><h3>محاسب تكاليف زراعية</h3><p>تحميل التكاليف على المزرعة والقطعة والموسم، وتحليل الهالك والربحية.</p></div>
+        <div class="card"><h3>أمين خزينة</h3><p>القبض والصرف والتحويلات اليومية ومطابقة الصندوق والبنك.</p></div>
+        <div class="card"><h3>مدير مشتريات</h3><p>اعتماد الموردين والتفاوض والرقابة على الأسعار والالتزامات الشرائية.</p></div>
+        <div class="card"><h3>مسؤول مشتريات</h3><p>إصدار أوامر الشراء ومتابعة التوريد ومقارنة العروض.</p></div>
+        <div class="card"><h3>مدير مخازن</h3><p>سياسات الاستلام والصرف والجرد والتحويل وإدارة المخازن المتعددة.</p></div>
+        <div class="card"><h3>أمين مخزن</h3><p>تنفيذ GRN/ISS/STR/CNT وضبط اللوطات والبنات التخزينية.</p></div>
+        <div class="card"><h3>مدير مزرعة</h3><p>الخطة الزراعية، أوامر العمليات، احتياجات المدخلات، الإنتاج المستهدف.</p></div>
+        <div class="card"><h3>مهندس زراعي</h3><p>التوصيات الفنية، العمليات الحقلية، المتابعة الصحية للمحصول.</p></div>
+        <div class="card"><h3>مشرف عمليات حقلية</h3><p>تنفيذ الأعمال اليومية وربط العمالة والمعدات بالموقع والعملية.</p></div>
+        <div class="card"><h3>مسؤول حصاد / وزن / فرز / تعبئة</h3><p>إثبات الحصاد والوزن والتصنيف والتعبئة والتبريد والشحن.</p></div>
+        <div class="card"><h3>مدير مبيعات</h3><p>سياسة الأسعار والخصومات واعتماد أوامر البيع ومتابعة الربحية.</p></div>
+        <div class="card"><h3>مسؤول مبيعات / تحصيل</h3><p>العروض، أوامر البيع، التنسيق مع التسليم ومتابعة السداد.</p></div>
+        <div class="card"><h3>مدير موارد بشرية</h3><p>التوظيف، العقود، الحضور، الإجازات، الانضباط.</p></div>
+        <div class="card"><h3>مسؤول رواتب</h3><p>إعداد مسيرات الرواتب، الاستحقاقات، الاستقطاعات، السلف.</p></div>
+        <div class="card"><h3>مدير أصول</h3><p>تسجيل الأصول، المواقع، الصيانة، الجرد، والإهلاك.</p></div>
+        <div class="card"><h3>مسؤول IT / ERP</h3><p>إدارة المستخدمين، الصلاحيات، النسخ الاحتياطي، الدعم التشغيلي.</p></div>
+        <div class="card"><h3>مراجع داخلي / مسؤول اعتماد</h3><p>مراقبة الالتزام، اختبار الضوابط، متابعة الاستثناءات، ومراجعة السجل الرقابي.</p></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <h2>13) مصفوفة صلاحيات مبسطة وفصل مهام</h2>
+      <table class="raci">
+        <thead><tr><th>النشاط</th><th>طلب</th><th>اعتماد</th><th>تنفيذ</th><th>ترحيل مالي</th><th>مراجعة</th></tr></thead>
+        <tbody>
+          <tr><td>شراء مواد</td><td>طالب احتياج / مدير مزرعة</td><td>مدير إدارة + مدير مالي</td><td>المشتريات + المخزن</td><td>محاسب موردين</td><td>رئيس الحسابات / المراجع</td></tr>
+          <tr><td>صرف مخزني للحقل</td><td>المهندس الزراعي</td><td>مدير المزرعة</td><td>أمين المخزن</td><td>محاسب التكاليف</td><td>مدير المخازن</td></tr>
+          <tr><td>بيع وتحصيل</td><td>المبيعات</td><td>مدير المبيعات / الائتمان</td><td>المخزن / اللوجستيات</td><td>محاسب العملاء / الخزينة</td><td>المدير المالي</td></tr>
+          <tr><td>سند صرف</td><td>الجهة الطالبة</td><td>المدير المالي</td><td>الخزينة / البنك</td><td>المحاسبة</td><td>المراجع الداخلي</td></tr>
+          <tr><td>رواتب</td><td>HR + الرواتب</td><td>HR + المدير المالي</td><td>البنك / الخزينة</td><td>المحاسبة</td><td>الإدارة العليا</td></tr>
+          <tr><td>تسوية مخزنية</td><td>المخزن</td><td>مدير المخازن + المالية</td><td>المخزن</td><td>محاسب التكاليف</td><td>المراجعة الداخلية</td></tr>
+        </tbody>
+      </table>
+      <div class="callout danger"><strong>لا بد من منع التركز الوظيفي:</strong> الشخص الذي يطلب لا يعتمد، والذي يعتمد لا يستلم، والذي يستلم لا يرحل القيد، والذي يرحل لا يراجع نفسه.</div>
+    </section>
+
+    <section class="slide" id="controls">
+      <h2>14) المخاطر والضوابط المقترحة</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>المخاطر الرئيسية</h3>
+          <ul class="two-col-list">
+            <li>التعديل الرجعي على مستندات بعد الترحيل.</li>
+            <li>ضعف الفصل بين الطلب والاعتماد والاستلام والدفع.</li>
+            <li>تسويات مخزنية غير مبررة أو فاقد مبالغ فيه.</li>
+            <li>عدم ربط التكاليف بالمزرعة والقطعة والموسم.</li>
+            <li>عدم تحديث أسعار الصرف بانتظام.</li>
+            <li>فجوات في الترقيم أو تكرار أرقام المستندات.</li>
+            <li>استمرار إهلاك أصل متوقف أو غير مستخدم.</li>
+            <li>ترحيل رواتب أو أصول أو مبيعات دون مراجعة نهائية.</li>
+          </ul>
+        </div>
+        <div class="card soft">
+          <h3>الضوابط المطلوبة</h3>
+          <ul class="two-col-list">
+            <li>إغلاق الفترات مالياً ومخزنياً وعدم الفتح إلا بمحضر معتمد.</li>
+            <li>Workflow إلزامي حسب النوع والقيمة.</li>
+            <li>منع الحذف المنطقي للمستندات المترحلة، والاكتفاء بالعكس.</li>
+            <li>لوحات متابعة للهالك والانكماش والفاقد الطبيعي.</li>
+            <li>مطابقة شهرية بين المساعدات والأستاذ العام.</li>
+            <li>مطابقة البنك والصندوق يومياً/أسبوعياً.</li>
+            <li>جرد دوري للأصول والمخزون عالي الخطورة.</li>
+            <li>مراجعة دورية لـ Audit Logs وصلاحيات المستخدمين.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout danger"><strong>تنبيه فني مهم:</strong> هيكل القاعدة يذكر أن منطق الأعمال في طبقة التطبيق وليس داخل Trigger على قاعدة البيانات؛ لذا فإن نجاح النظام يعتمد بدرجة كبيرة على ضبط الصلاحيات والاعتمادات وقواعد الترحيل داخل التطبيق نفسه.</div>
+    </section>
+
+    <!--section class="slide" id="roadmap">
+      <h2>15) خارطة تنفيذ مرحلية خلال 90 يومًا</h2>
+      <div class="timeline">
+        <div class="step"><div class="num">الأيام<br>1-15</div><div class="content"><strong>التهيئة والسياسات</strong><br>اعتماد الهيكل التنظيمي، دليل الحسابات، مراكز التكلفة، أكواد المستندات، وحدود الصلاحيات، والمخازن والمواسم.</div></div>
+        <div class="step"><div class="num">الأيام<br>16-30</div><div class="content"><strong>البيانات الأساسية</strong><br>تحميل الأطراف، الأصناف، الوحدات، المخازن، الأرصدة الافتتاحية، الأصول، الموظفين، والعملات.</div></div>
+        <div class="step"><div class="num">الأيام<br>31-50</div><div class="content"><strong>بناء الدورات</strong><br>تشغيل المشتريات والمخزون والعمليات الزراعية وما بعد الحصاد على بيئة تجريبية مع مستندات فعلية.</div></div>
+        <div class="step"><div class="num">الأيام<br>51-85</div><div class="content"><strong>الربط المالي</strong><br>تجربة القيود الآلية، مطابقة المخزون مع المالية، تجربة التحصيل والسداد والرواتب والأصول.</div></div>
+        <div class="step"><div class="num">الأيام<br>86-110</div><div class="content"><strong>اختبارات الرقابة والتقارير</strong><br>اختبار Workflow، التقارير التحليلية، صلاحيات المستخدمين، إقفال شهر تجريبي.</div></div>
+        <div class="step"><div class="num">الأيام<br>110-120</div><div class="content"><strong>الإطلاق الفعلي</strong><br>بدء التشغيل الحي مع خطة دعم يومية، معالجة الاستثناءات، ورفع تقرير أسبوعي للإدارة.</div></div>
+      </div>
+    </section-->
+
+    <section class="slide">
+      <h2>16) لماذا هذا الـ ERP مناسب لأجروكينج</h2>
+      <div class="grid-3">
+        <div class="card"><h3>1. يغطي النشاط بالكامل</h3><p>من المزرعة إلى المخزن إلى العميل إلى القوائم المالية، وليس نظاماً جزئياً.</p></div>
+        <div class="card"><h3>2. مناسب للتعقيد الزراعي</h3><p>يدعم المواسم، القطع، العمليات الحقلية، الحصاد، الهالك، والفرز والتبريد.</p></div>
+        <div class="card"><h3>3. قوي محاسبياً</h3><p>يحتوي على مالية متعددة الأبعاد وربط متوقع مع القيود والذمم والمخزون.</p></div>
+        <div class="card"><h3>4. قوي رقابياً</h3><p>يوفر صلاحيات RBAC وسير اعتماد وسجل تدقيق يمكن البناء عليه بشكل ممتاز.</p></div>
+        <div class="card"><h3>5. قابل للتوسع</h3><p>مهيأ لإدارات ومخازن وفروع وعملات متعددة، وبالتالي يخدم نمو الشركة مستقبلاً.</p></div>
+        <div class="card soft"><h3>التوصية النهائية</h3><p><strong>اعتماد المشروع مع بدء فوري في توحيد المستندات وضبط الرقابة وترتيب المسؤوليات</strong>، لأن الهيكل التقني متين، والنجاح الآن يعتمد على الانضباط التنفيذي.</p></div>
+      </div>
+      <p class="footer-note">أُعد هذا العرض اعتمادًا على تحليل ملف: AgroDB_136_Table.sql لنظام AgroKingInvestmentERP، والذي يظهر 13 Schema و136 جدولًا فعليًا تغطي المشتريات والمخزون والزراعة وما بعد الحصاد والمبيعات والمالية والموارد البشرية والأصول والرقابة.</p>
+    </section>
+  </div>
+</body>
+</html>
